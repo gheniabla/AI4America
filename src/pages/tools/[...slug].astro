@@ -1,0 +1,109 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((tool) => ({
+    params: { slug: tool.id },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+
+const stars = '★'.repeat(Math.round(tool.data.rating)) + '☆'.repeat(5 - Math.round(tool.data.rating));
+---
+
+<BaseLayout title={tool.data.name} description={tool.data.description}>
+  <article class="py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="text-sm text-text-muted mb-6">
+        <a href="/tools/" class="hover:text-primary">Tools</a>
+        <span class="mx-2">/</span>
+        <span>{tool.data.name}</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-blue-50 px-2 py-1 rounded mb-3">
+          {tool.data.category}
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold mb-3">{tool.data.name}</h1>
+        <p class="text-lg text-text-muted mb-4">{tool.data.description}</p>
+        <div class="flex items-center gap-4">
+          <span class="text-yellow-500 text-lg tracking-wider">{stars}</span>
+          <span class="text-sm text-text-muted">{tool.data.rating}/5</span>
+          <span class="text-sm text-text-muted">|</span>
+          <span class="text-sm font-medium">{tool.data.pricing}</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-surface-alt rounded-xl p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="font-semibold">Ready to try {tool.data.name}?</p>
+          <p class="text-sm text-text-muted">Visit the official website to get started.</p>
+        </div>
+        <a
+          href={tool.data.affiliateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-accent hover:bg-accent-light text-white font-semibold px-6 py-3 rounded-lg transition-colors whitespace-nowrap"
+        >
+          Try {tool.data.name} →
+        </a>
+      </div>
+
+      <!-- Pros & Cons -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-green-50 rounded-xl p-6">
+          <h3 class="font-bold text-green-800 mb-3">Pros</h3>
+          <ul class="space-y-2">
+            {tool.data.pros.map((pro) => (
+              <li class="flex items-start gap-2 text-sm text-green-700">
+                <span class="mt-0.5">✓</span>
+                <span>{pro}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-red-50 rounded-xl p-6">
+          <h3 class="font-bold text-red-800 mb-3">Cons</h3>
+          <ul class="space-y-2">
+            {tool.data.cons.map((con) => (
+              <li class="flex items-start gap-2 text-sm text-red-700">
+                <span class="mt-0.5">✗</span>
+                <span>{con}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none mb-12">
+        <Content />
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="bg-primary rounded-xl p-6 text-white text-center mb-12">
+        <h3 class="font-bold text-xl mb-2">Try {tool.data.name} Today</h3>
+        <p class="text-blue-200 text-sm mb-4">Join millions of Americans already using this tool.</p>
+        <a
+          href={tool.data.affiliateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-accent hover:bg-accent-light text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+        >
+          Get Started Free →
+        </a>
+      </div>
+
+      <NewsletterForm variant="inline" />
+    </div>
+  </article>
+</BaseLayout>

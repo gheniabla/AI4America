@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: string;
+  slug: string;
+  description: string;
+  category: string;
+  rating: number;
+  pricing: string;
+  image?: string;
+}
+
+const { name, slug, description, category, rating, pricing } = Astro.props;
+
+const stars = '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
+---
+
+<a href={`/tools/${slug}/`} class="block group">
+  <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+    <div class="flex items-start justify-between mb-3">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-blue-50 px-2 py-1 rounded">
+          {category}
+        </span>
+      </div>
+      <span class="text-xs font-medium text-text-muted">{pricing}</span>
+    </div>
+    <h3 class="text-lg font-bold text-text group-hover:text-primary transition-colors mb-2">
+      {name}
+    </h3>
+    <p class="text-sm text-text-muted mb-3 line-clamp-2">{description}</p>
+    <div class="flex items-center justify-between">
+      <span class="text-yellow-500 text-sm tracking-wider">{stars}</span>
+      <span class="text-xs text-primary font-medium group-hover:underline">Learn more →</span>
+    </div>
+  </div>
+</a>

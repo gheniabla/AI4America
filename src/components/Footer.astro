@@ -1,0 +1,52 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Brand -->
+      <div>
+        <a href="/" class="flex items-center gap-2 font-bold text-xl mb-3">
+          <span class="text-2xl">🇺🇸</span>
+          <span>AI for America</span>
+        </a>
+        <p class="text-sm text-blue-200">
+          Helping Americans discover, learn, and thrive with AI.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h3 class="font-semibold mb-3">Explore</h3>
+        <ul class="space-y-2 text-sm text-blue-200">
+          <li><a href="/tools/" class="hover:text-white transition-colors">AI Tools Directory</a></li>
+          <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="/about/" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="/newsletter/" class="hover:text-white transition-colors">Newsletter</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter CTA -->
+      <div>
+        <h3 class="font-semibold mb-3">Stay Updated</h3>
+        <p class="text-sm text-blue-200 mb-3">
+          Get the latest AI tools and insights delivered weekly.
+        </p>
+        <a
+          href="/newsletter/"
+          class="inline-block bg-accent text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-accent-light transition-colors"
+        >
+          Subscribe Free
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-blue-800 mt-8 pt-8 text-center text-sm text-blue-300">
+      <p>&copy; {year} AI for America. All rights reserved.</p>
+      <p class="mt-1">
+        Disclosure: Some links on this site are affiliate links. We may earn a commission at no extra cost to you.
+      </p>
+    </div>
+  </div>
+</footer>

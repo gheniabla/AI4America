@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+}
+
+const { title, slug, description, pubDate, category } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={`/blog/${slug}/`} class="block group">
+  <article class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-accent bg-red-50 px-2 py-1 rounded">
+        {category}
+      </span>
+      <time class="text-xs text-text-muted" datetime={pubDate.toISOString()}>
+        {formattedDate}
+      </time>
+    </div>
+    <h3 class="text-lg font-bold text-text group-hover:text-primary transition-colors mb-2">
+      {title}
+    </h3>
+    <p class="text-sm text-text-muted line-clamp-2">{description}</p>
+    <span class="inline-block mt-3 text-xs text-primary font-medium group-hover:underline">
+      Read more →
+    </span>
+  </article>
+</a>

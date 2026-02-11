@@ -1,0 +1,53 @@
+---
+interface Props {
+  variant?: 'inline' | 'full';
+}
+
+const { variant = 'inline' } = Astro.props;
+---
+
+{variant === 'full' ? (
+  <div class="bg-gradient-to-br from-primary to-primary-light rounded-2xl p-8 md:p-12 text-white text-center">
+    <h2 class="text-2xl md:text-3xl font-bold mb-3">Get Smarter About AI — Every Week</h2>
+    <p class="text-blue-200 mb-6 max-w-lg mx-auto">
+      Join thousands of Americans getting our free weekly digest of the best AI tools,
+      tutorials, and industry news. No spam, unsubscribe anytime.
+    </p>
+    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" action="#" method="POST">
+      <input
+        type="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        class="flex-1 px-4 py-3 rounded-lg text-text bg-white placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+      />
+      <button
+        type="submit"
+        class="bg-accent hover:bg-accent-light text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+      >
+        Subscribe Free
+      </button>
+    </form>
+    <p class="text-xs text-blue-300 mt-3">Trusted by 2,000+ readers. No spam ever.</p>
+  </div>
+) : (
+  <div class="bg-surface-alt rounded-xl p-6 border border-gray-200">
+    <h3 class="font-bold text-lg mb-2">Stay in the loop</h3>
+    <p class="text-sm text-text-muted mb-4">Get the best AI insights delivered weekly.</p>
+    <form class="flex gap-2" action="#" method="POST">
+      <input
+        type="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+      />
+      <button
+        type="submit"
+        class="bg-primary hover:bg-primary-light text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+      >
+        Subscribe
+      </button>
+    </form>
+  </div>
+)}

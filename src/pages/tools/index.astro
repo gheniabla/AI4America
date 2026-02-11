@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+
+const allTools = await getCollection('tools');
+const sortedTools = allTools.sort((a, b) => b.data.rating - a.data.rating);
+
+const categories = [...new Set(allTools.map((t) => t.data.category))].sort();
+---
+
+<BaseLayout
+  title="AI Tools Directory"
+  description="Browse and compare the best AI tools for American businesses, creators, and professionals. Honest reviews with ratings."
+>
+  <section class="py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">AI Tools Directory</h1>
+        <p class="text-text-muted max-w-2xl mx-auto">
+          We test and review the best AI tools so you don't have to. Find the right tool for your needs with our honest, in-depth reviews.
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex flex-wrap gap-2 justify-center mb-10">
+        <span class="bg-primary text-white text-sm font-medium px-4 py-2 rounded-full">
+          All Tools
+        </span>
+        {categories.map((cat) => (
+          <span class="bg-surface-alt text-text-muted text-sm font-medium px-4 py-2 rounded-full hover:bg-gray-200 cursor-pointer transition-colors">
+            {cat}
+          </span>
+        ))}
+      </div>
+
+      <!-- Tools Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sortedTools.map((tool) => (
+          <ToolCard
+            name={tool.data.name}
+            slug={tool.id}
+            description={tool.data.description}
+            category={tool.data.category}
+            rating={tool.data.rating}
+            pricing={tool.data.pricing}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+---
+
+<BaseLayout
+  title="Newsletter"
+  description="Get the best AI tools, tips, and insights delivered to your inbox every week. Free forever."
+>
+  <section class="py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">The AI for America Newsletter</h1>
+        <p class="text-lg text-text-muted max-w-xl mx-auto">
+          One email per week. The best AI tools, practical tips, and industry insights — curated for Americans who want to stay ahead.
+        </p>
+      </div>
+
+      <NewsletterForm variant="full" />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center p-6">
+          <div class="text-3xl mb-3">📬</div>
+          <h3 class="font-bold mb-1">Weekly Delivery</h3>
+          <p class="text-sm text-text-muted">Every Tuesday morning, straight to your inbox.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-3xl mb-3">🎯</div>
+          <h3 class="font-bold mb-1">Curated Content</h3>
+          <p class="text-sm text-text-muted">Only the most useful tools and insights. No filler.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-3xl mb-3">🚫</div>
+          <h3 class="font-bold mb-1">Zero Spam</h3>
+          <p class="text-sm text-text-muted">Unsubscribe in one click, anytime. We respect your inbox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

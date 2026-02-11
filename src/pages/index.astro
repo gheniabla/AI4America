@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+
+const allTools = await getCollection('tools');
+const featuredTools = allTools.filter((t) => t.data.featured);
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const recentPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Discover the Best AI Tools for America">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary to-primary-light text-white py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+        AI Tools & Insights<br />for Every American
+      </h1>
+      <p class="text-lg md:text-xl text-blue-200 max-w-2xl mx-auto mb-8">
+        Discover, compare, and master the AI tools that are helping Americans
+        work smarter, create faster, and build bigger.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/tools/"
+          class="bg-accent hover:bg-accent-light text-white font-semibold px-8 py-3 rounded-lg transition-colors text-lg"
+        >
+          Explore AI Tools
+        </a>
+        <a
+          href="/blog/"
+          class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-3 rounded-lg transition-colors text-lg backdrop-blur"
+        >
+          Read the Blog
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Tools -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold">Featured AI Tools</h2>
+        <a href="/tools/" class="text-primary font-medium hover:underline text-sm">
+          View all tools →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredTools.map((tool) => (
+          <ToolCard
+            name={tool.data.name}
+            slug={tool.id}
+            description={tool.data.description}
+            category={tool.data.category}
+            rating={tool.data.rating}
+            pricing={tool.data.pricing}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="py-4 md:py-8">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <NewsletterForm variant="full" />
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold">Latest from the Blog</h2>
+        <a href="/blog/" class="text-primary font-medium hover:underline text-sm">
+          View all posts →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {recentPosts.map((post) => (
+          <BlogCard
+            title={post.data.title}
+            slug={post.id}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Props -->
+  <section class="py-16 bg-surface-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Why AI for America?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-4xl mb-4">🔍</div>
+          <h3 class="font-bold text-lg mb-2">Honest Reviews</h3>
+          <p class="text-text-muted text-sm">
+            We test every tool ourselves. Our reviews are detailed, unbiased, and focused on real-world value.
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">🇺🇸</div>
+          <h3 class="font-bold text-lg mb-2">American-Focused</h3>
+          <p class="text-text-muted text-sm">
+            Content tailored for American businesses, workers, educators, and creators.
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">📚</div>
+          <h3 class="font-bold text-lg mb-2">Practical Guides</h3>
+          <p class="text-text-muted text-sm">
+            No hype, no jargon. Just actionable advice you can use today.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

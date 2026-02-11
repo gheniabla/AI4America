@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Blog"
+  description="AI insights, guides, and news for American businesses, professionals, and creators."
+>
+  <section class="py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">AI for America Blog</h1>
+        <p class="text-text-muted max-w-2xl mx-auto">
+          Practical guides, industry insights, and expert analysis to help you navigate the AI revolution.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {sortedPosts.map((post) => (
+          <BlogCard
+            title={post.data.title}
+            slug={post.id}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+          />
+        ))}
+      </div>
+
+      <div class="max-w-xl mx-auto">
+        <NewsletterForm variant="inline" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

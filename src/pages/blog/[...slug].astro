@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="text-sm text-text-muted mb-6">
+        <a href="/blog/" class="hover:text-primary">Blog</a>
+        <span class="mx-2">/</span>
+        <span>{post.data.category}</span>
+      </nav>
+
+      <!-- Header -->
+      <header class="mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-accent bg-red-50 px-2 py-1 rounded mb-3">
+          {post.data.category}
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold mb-4 leading-tight">{post.data.title}</h1>
+        <div class="flex items-center gap-3 text-sm text-text-muted">
+          <span>{post.data.author}</span>
+          <span>·</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none mb-12">
+        <Content />
+      </div>
+
+      <!-- Newsletter CTA -->
+      <NewsletterForm variant="full" />
+    </div>
+  </article>
+</BaseLayout>
